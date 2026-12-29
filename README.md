@@ -2,65 +2,46 @@
 
 **Crónicas del Abismo — Dragon Texture Overhaul**
 
-A performance-conscious, cinematic high-fantasy texture overhaul for the dragon content in Crónicas del Abismo 3.
+A low-overhead, high-contrast fantasy dragon texture pack for Minecraft 1.20.1 Forge.
 
-> This is a **resource pack**, not a datapack. Entity textures are client assets. The intended delivery is one ZIP offered by the Minecraft server when a player joins.
+## Target mods
 
-## Target environment
-
-- Minecraft 1.20.1
-- Forge 47.x
 - Ice and Fire 2.1.13-1.20.1-beta-5
 - Dragon Variants 1.0.2
 - Poison Dragons 0.5
-- InF Expansion / Water Dragons 1.0.0
+- Water Dragons / InF Expansion 1.0.0
 
-The installed JARs were inspected from the supplied Mods 3.zip snapshot. See [the compatibility inventory](docs/MOD-INVENTORY.md).
+## v5.0 — EPIC texture redesign
 
-## Visual direction
+This is a full replacement of all 1,024 selected PNG assets in the four installed dragon texture roots.
 
-The aim is imposing, readable high-fantasy dragons rather than photorealism:
+- Stronger, sculpted scale relief with visible raised plates and dark seams.
+- Stronger cinematic elemental grading while preserving the original family palette.
+- Wing membranes with directional ribbing and leathery grain.
+- Separate material treatments for body, armor, skeleton, eyes, eggs, overlays and effects.
+- All source dimensions, alpha channels, resource paths and UV layouts are preserved.
+- No shaders, extra models, entities, AI, particles or animation systems.
 
-- sculpted scale shading and stronger material separation;
-- leathery wing grain with restrained membrane ribbing;
-- individual elemental colour grading that preserves variant identity;
-- original models, UV maps, dimensions and alpha channels;
-- no shaders, added geometry, animated texture sheets or extra client mods.
+The goal is more visible texture character without requiring higher-resolution atlases or extra rendering features. This should not increase texture resolution over the original mods. Actual FPS depends on the number of visible dragons and the rest of the modpack.
 
-## Low-end performance strategy
+## Coverage
 
-The main pack keeps each source texture's original dimensions. The large atlases already used by the mods are 512×256; preserving them avoids increasing texture-resolution cost over the unmodified game. The pack adds no render features, entity logic, particles, animations or shaders.
+| Mod | PNGs |
+|---|---:|
+| Ice and Fire | 342 |
+| Dragon Variants | 156 |
+| Poison Dragons | 80 |
+| Water Dragons / InF Expansion | 446 |
+| **Total** | **1,024** |
 
-The 256×128 experiment was not selected as the main release: reducing sparse UV atlases softened narrow details. Native dimensions provide a better quality/performance balance for low-end computers.
+## Validation and limitations
 
-## Current full build
+All 1,024 PNG files decode successfully, the ZIP integrity check passes, and source dimensions and resource paths are retained. The pack still requires in-game testing to verify renderer selection and how the UV atlas edits look on the actual 3D models.
 
-**CDA Dragon Texture Overhaul v4.0 — All Dragon Textures**
+The ZIP is delivered separately in the ChatGPT conversation and is not committed as a binary because it contains modified third-party mod art. Check individual mod asset permissions before distributing it beyond a private server.
 
-- **1,024 PNG overrides** across the four installed dragon mods.
-- Includes body atlases, growth-stage and sleeping variants, eye maps, mouth/gender overlays, skeletons, eggs, dragon body-armor atlases and entity effects found in the selected texture folders.
-- Ice and Fire: 342.
-- Dragon Variants: 156.
-- Poison Dragons: 80.
-- Water Dragons / InF Expansion: 446.
-- Original dimensions and UV positions are preserved: 978 images at 512×256 and 46 smaller images at their native sizes.
-- ZIP size: 23.61 MB (about 22.51 MiB).
-- Pack format 15 for Minecraft 1.20.1.
-
-See [the v4.0 complete texture report](docs/ALL-DRAGON-TEXTURES-V4.0.md).
-
-The ZIP is attached separately in the ChatGPT conversation and is not committed as a binary here because it contains modified third-party mod art. Automated ZIP and PNG integrity checks passed; in-game visual validation is still required.
-
-## Project structure
-
-- docs/MOD-INVENTORY.md — mod versions, namespaces and texture roots.
-- docs/ART-DIRECTION.md — visual language.
-- docs/TEXTURE-PIPELINE.md — editing and quality checks.
-- docs/NATIVE-LOW-END-V3.0.md — previous body-only build report.
-- docs/ALL-DRAGON-TEXTURES-V4.0.md — complete v4.0 report.
-- LICENSES/ASSET-RIGHTS.md — upstream asset and redistribution precautions.
-- pack/ — resource-pack working directory.
+See [the v5.0 report](docs/EPIC-REDESIGN-V5.0.md).
 
 ## Current branch
 
-`release/v4.0-all-dragon-textures`
+`release/v5.0-epic-texture-redesign`
