@@ -1,10 +1,18 @@
-# Pilot v0.2 — six dragon texture samples
+# Pilot v0.3 Lite — six dragon texture samples at 256×128
 
-## Purpose
+## Hardware target
 
-First visual pass for six representative dragon texture atlases. This is a test build to validate the material treatment and exact resource-pack override paths before extending the work to every colour, growth stage and special state.
+Owner's reported PC:
+- Intel Core i5-10500
+- Intel UHD Graphics 630 integrated graphics (Windows reports 128 MB dedicated video memory)
+- 8 GB RAM at 2667 MT/s
+- 6 game threads reported
 
-## Included textures
+This is a low-resource profile, not a promise of higher FPS. Reducing texture sizes primarily lowers texture memory and download/load footprint. Entity count, animation, render distance and shaders can affect FPS more strongly.
+
+## Source and included assets
+
+The v0.3 Lite build starts from the six-texture v0.2 pilot and resamples each atlas from 512×256 to 256×128.
 
 | Sample | Source mod namespace | Resource-pack override |
 |---|---|---|
@@ -18,17 +26,20 @@ First visual pass for six representative dragon texture atlases. This is a test 
 ## Technical checks
 
 - All six images decode successfully as PNG.
-- All six retain their original 512×256 dimensions.
-- UV island layout is unchanged.
-- Alpha values are preserved.
-- Indexed PNG encoding is used where possible to reduce file size without flattening transparency.
-- Pack metadata uses format 15 for Minecraft 1.20.1.
-- The ZIP contains six texture overrides, pack.mcmeta and a test-build note.
-- Total compressed pack size: approximately 76 KB.
+- All six output atlases are exactly 256×128.
+- Source UV layout and relative resource paths are unchanged.
+- Resampling uses Lanczos filtering with premultiplied-alpha handling to reduce transparent-edge colour fringes.
+- Output is indexed PNG with up to 256 palette entries.
+- Alpha transparency remains present (minimum 0, maximum 255).
+- pack.mcmeta uses pack format 15 for Minecraft 1.20.1.
+- ZIP includes six texture overrides, pack.mcmeta and this test-build explanation.
+- Compressed ZIP size: 30,979 bytes (about 31 KB).
 
-## Visual treatment
+## What the reduction means
 
-This first pass uses controlled tonal separation, element-specific colour grading, fine surface relief and low-amplitude texture grain. It does not add shader requirements, emissive layers, animation sheets, models or additional client mods.
+A 256×128 atlas has one quarter of the pixels of a 512×256 atlas, a 75% reduction in pixel count. For uncompressed RGBA storage, an atlas falls from 512 KiB to 128 KiB before mipmaps. Actual client memory is affected by format conversion, mipmaps, resource-pack loading and GPU implementation.
+
+This does not mean a 75% FPS increase. Texture downscaling is a conservative memory choice for the integrated GPU and 8 GB RAM machine.
 
 ## Not covered yet
 
@@ -37,10 +48,10 @@ This first pass uses controlled tonal separation, element-specific colour gradin
 - Poison Dragons' brown, purple and yellow families.
 - Other Water Dragon colours and male/female overlays.
 - Growth stages 1–4, sleeping/blinking textures, eye overlays, scars, skeletons, primal variants, mouth overlays and dragon armour.
-- In-game render validation. The UV and file integrity checks pass, but the pilot still needs a visual test with the installed client mods.
+- In-game render validation with the exact installed mod JARs.
 
 ## Build artifact
 
-The ZIP is attached separately in the ChatGPT conversation as **CDA_Dragon_Texture_Pilot_v0.2.zip**. It has not been committed as a binary file in this repository yet.
+The ZIP is attached separately in the ChatGPT conversation as `CDA_Dragon_Texture_Pilot_v0.3_256x128.zip`. It has not been committed as a binary file in this repository yet.
 
-Do not deploy as the finished server pack. Test it first with the exact installed mod JARs and confirm that all six override paths are selected by their renderers.
+Do not deploy as the finished server pack. Test the six replacement paths first.

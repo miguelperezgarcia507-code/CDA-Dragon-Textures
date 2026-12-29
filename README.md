@@ -15,41 +15,41 @@ A performance-conscious texture overhaul for the dragon creatures installed in C
 - Poison Dragons 0.5
 - InF Expansion / Water Dragons 1.0.0
 
-The exact mod JARs were inspected from the supplied Mods 3.zip. See [the compatibility inventory](docs/MOD-INVENTORY.md).
+See [the mod compatibility inventory](docs/MOD-INVENTORY.md).
 
 ## Visual target
 
-Grounded, cinematic high-fantasy dragons inspired by the material definition and presence of *Game of Thrones*, without photorealism:
+Grounded, cinematic high-fantasy dragons inspired by the material definition and presence of *Game of Thrones*, without photorealism. The art direction prioritizes readable scale patterns, distinct hide/belly/horn/wing materials, and elemental palettes that preserve each dragon's identity.
 
-- richer scale definition and believable surface variation;
-- clearer separation between hide, belly plates, horns, claws and wing membranes;
-- coherent elemental palettes that preserve each dragon's identity;
-- consistent adult, juvenile, sleeping, eye, scarred and skeleton states where supported;
-- no shaders, unnecessary emissives, animated overlays or 3D model replacements.
+No shaders, unnecessary emissives, animated overlays or 3D model replacements are required.
 
-## Performance policy
+## Performance profile
 
-- Preserve original texture dimensions and UV layout.
-- Do not upscale textures just to advertise a larger resolution.
-- Use indexed PNGs where they preserve source alpha and reduce download size.
-- Avoid animated texture sheets or extra render features.
-- Test memory footprint and visual quality in-game before expanding each texture family.
+The current lite pilot is **256×128 per dragon atlas**, reduced from the original pilot's 512×256:
+
+- 75% fewer texture pixels per atlas;
+- indexed PNGs with up to 256 palette entries;
+- original UV layout and file paths preserved;
+- transparency retained;
+- no animated texture sheets or extra render features.
+
+This is aimed at the owner's Intel Core i5-10500, Intel UHD Graphics 630 integrated GPU and 8 GB RAM. Lower texture memory does not guarantee a direct FPS gain; entity count, model animation, render distance and shaders can be larger factors.
 
 ## Project structure
 
-- docs/MOD-INVENTORY.md — inspected mod versions, namespaces and texture roots.
+- docs/MOD-INVENTORY.md — mod versions, namespaces and texture roots.
 - docs/ART-DIRECTION.md — visual language and design rules.
-- docs/TEXTURE-PIPELINE.md — workflow, testing and quality checks.
-- docs/PILOT-LOG.md — first six-texture pilot and current coverage gaps.
+- docs/TEXTURE-PIPELINE.md — workflow and quality checks.
+- docs/PILOT-LOG.md — pilot contents, technical checks and coverage gaps.
 - LICENSES/ASSET-RIGHTS.md — upstream asset and redistribution precautions.
 - pack/ — resource-pack working directory.
-- releases/ — downloadable test builds once approved.
 
-## Pilot v0.2
+## Pilot builds
 
-The six-texture test package has been built and is attached separately in the ChatGPT conversation as **CDA_Dragon_Texture_Pilot_v0.2.zip**. It is not yet committed as a binary file in this repository.
+- **v0.2:** 512×256 source-resolution pilot.
+- **v0.3 Lite:** 256×128 low-memory pilot. The ZIP is attached separately in the ChatGPT conversation as `CDA_Dragon_Texture_Pilot_v0.3_256x128.zip`; the binary ZIP has not been committed to this repository.
 
-**This is a test build, not a complete release.** It replaces six adult/elder body textures only. Other growth stages, sleeping/eye overlays, scars, skeletons, overlays and remaining variants are still pending. See [PILOT-LOG.md](docs/PILOT-LOG.md).
+Both are partial test builds, not complete releases. The v0.3 build currently overrides six adult/elder body textures only. Other ages, variants, eyes, sleeping/scarred states, skeletons, overlays and armour textures remain pending. In-game verification with the exact installed mod JARs is also pending.
 
 ## Working title
 
