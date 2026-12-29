@@ -5,7 +5,7 @@
 - File: `CDA_Dragon_Texture_Overhaul_v3.0_LOW-END_NATIVE-512x256.zip`
 - Target: Minecraft 1.20.1 / Forge 47.x
 - `pack.mcmeta`: pack format 15
-- ZIP size: 21,723,154 bytes (20.72 MiB)
+- ZIP size: 21,721,091 bytes (20.71 MiB)
 - Modified PNG overrides: 516
 
 The ZIP is delivered separately in the current ChatGPT conversation. It is not stored as a binary in this repository because it contains modified third-party mod art.
