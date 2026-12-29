@@ -19,18 +19,19 @@ The exact mod JARs were inspected from the supplied Mods 3.zip. See [the compati
 
 ## Visual target
 
-A grounded, cinematic high-fantasy look inspired by the scale, presence and material definition of dragons in *Game of Thrones*, without photorealism:
+Grounded, cinematic high-fantasy dragons inspired by the material definition and presence of *Game of Thrones*, without photorealism:
 
 - richer scale definition and believable surface variation;
-- stronger separation between hide, belly plates, horns, claws and wing membranes;
+- clearer separation between hide, belly plates, horns, claws and wing membranes;
 - coherent elemental palettes that preserve each dragon's identity;
 - consistent adult, juvenile, sleeping, eye, scarred and skeleton states where supported;
-- no unnecessary glow spam, animated overlays, shaders or 3D model replacements.
+- no shaders, unnecessary emissives, animated overlays or 3D model replacements.
 
 ## Performance policy
 
-- Preserve each original texture's exact dimensions and UV layout in the first pass.
+- Preserve original texture dimensions and UV layout.
 - Do not upscale textures just to advertise a larger resolution.
+- Use indexed PNGs where they preserve source alpha and reduce download size.
 - Avoid animated texture sheets or extra render features.
 - Test memory footprint and visual quality in-game before expanding each texture family.
 
@@ -39,11 +40,17 @@ A grounded, cinematic high-fantasy look inspired by the scale, presence and mate
 - docs/MOD-INVENTORY.md — inspected mod versions, namespaces and texture roots.
 - docs/ART-DIRECTION.md — visual language and design rules.
 - docs/TEXTURE-PIPELINE.md — workflow, testing and quality checks.
+- docs/PILOT-LOG.md — first six-texture pilot and current coverage gaps.
 - LICENSES/ASSET-RIGHTS.md — upstream asset and redistribution precautions.
-- pack/ — final resource-pack files after the first texture set is approved.
+- pack/ — resource-pack working directory.
+- releases/ — downloadable test builds once approved.
 
-## Status
+## Pilot v0.2
 
-**Pre-production:** compatibility inventory complete; original texture work and in-game validation are pending.
+The six-texture test package has been built and is attached separately in the ChatGPT conversation as **CDA_Dragon_Texture_Pilot_v0.2.zip**. It is not yet committed as a binary file in this repository.
 
-No upstream texture files have been copied into this repository. Every source asset's redistribution terms must be checked before modified textures are included in the server pack.
+**This is a test build, not a complete release.** It replaces six adult/elder body textures only. Other growth stages, sleeping/eye overlays, scars, skeletons, overlays and remaining variants are still pending. See [PILOT-LOG.md](docs/PILOT-LOG.md).
+
+## Working title
+
+**CDA — Dragon Texture Overhaul**
