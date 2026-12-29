@@ -29,24 +29,25 @@ The aim is imposing, readable high-fantasy dragons rather than photorealism:
 
 ## Low-end performance strategy
 
-The main release keeps the mods' original atlas dimensions. The large dragon atlases are already 512×256; preserving them avoids adding any texture-resolution cost over the original mods. The pack adds no render features, entity logic, particles, animations or shaders.
+The main pack keeps each source texture's original dimensions. The large atlases already used by the mods are 512×256; preserving them avoids increasing texture-resolution cost over the unmodified game. The pack adds no render features, entity logic, particles, animations or shaders.
 
-The 256×128 experiment was intentionally not made the main release: reducing these sparse UV atlases made thin details softer. The native build provides a better quality/performance balance for low-end computers.
+The 256×128 experiment was not selected as the main release: reducing sparse UV atlases softened narrow details. Native dimensions provide a better quality/performance balance for low-end computers.
 
-## Current build
+## Current full build
 
-**CDA Dragon Texture Overhaul v3.0 — Native Low-End 512×256**
+**CDA Dragon Texture Overhaul v4.0 — All Dragon Textures**
 
-- 516 modified body atlases across all four dragon mods.
-- Includes regular, sleeping and scarred body states.
-- Original dimensions and UV coordinates are preserved.
-- 507 atlases remain 512×256; 9 smaller atlases retain their original sizes.
-- 21.72 MB ZIP (20.72 MiB).
+- **1,024 PNG overrides** across the four installed dragon mods.
+- Includes body atlases, growth-stage and sleeping variants, eye maps, mouth/gender overlays, skeletons, eggs, dragon body-armor atlases and entity effects found in the selected texture folders.
+- Ice and Fire: 342.
+- Dragon Variants: 156.
+- Poison Dragons: 80.
+- Water Dragons / InF Expansion: 446.
+- Original dimensions and UV positions are preserved: 978 images at 512×256 and 46 smaller images at their native sizes.
+- ZIP size: 23.61 MB (about 22.51 MiB).
 - Pack format 15 for Minecraft 1.20.1.
 
-The pack intentionally leaves eye maps, armor, skeletons, eggs, breath effects and separate overlays untouched so their fine details remain exactly as authored by the mods. Those assets continue to load from the original mod JARs.
-
-See [the v3.0 build report](docs/NATIVE-LOW-END-V3.0.md).
+See [the v4.0 complete texture report](docs/ALL-DRAGON-TEXTURES-V4.0.md).
 
 The ZIP is attached separately in the ChatGPT conversation and is not committed as a binary here because it contains modified third-party mod art. Automated ZIP and PNG integrity checks passed; in-game visual validation is still required.
 
@@ -55,10 +56,11 @@ The ZIP is attached separately in the ChatGPT conversation and is not committed 
 - docs/MOD-INVENTORY.md — mod versions, namespaces and texture roots.
 - docs/ART-DIRECTION.md — visual language.
 - docs/TEXTURE-PIPELINE.md — editing and quality checks.
-- docs/NATIVE-LOW-END-V3.0.md — native-resolution build report.
+- docs/NATIVE-LOW-END-V3.0.md — previous body-only build report.
+- docs/ALL-DRAGON-TEXTURES-V4.0.md — complete v4.0 report.
 - LICENSES/ASSET-RIGHTS.md — upstream asset and redistribution precautions.
 - pack/ — resource-pack working directory.
 
 ## Current branch
 
-`redesign/v3.0-native-low-end`
+`release/v4.0-all-dragon-textures`
